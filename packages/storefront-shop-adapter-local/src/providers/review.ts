@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker'
+import { fakeUuid } from '../utils/fake'
 import {
   LocalStorageSsrSafe,
   MakairaCreateReview,
@@ -52,7 +52,7 @@ export class StorefrontShopAdapterLocalReview
       const reviewStore = this.getStore()
 
       const reviewData: MakairaReview = {
-        id: faker.datatype.uuid(),
+        id: fakeUuid(),
         product: { id: review.product.id },
         rating: review.rating,
         text: review.text,

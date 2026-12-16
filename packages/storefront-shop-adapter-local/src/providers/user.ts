@@ -11,8 +11,8 @@ import {
   UserLogoutEvent,
   UserSignupEvent,
 } from '@makaira/storefront-types'
-import { faker } from '@faker-js/faker'
 import { StorefrontShopAdapterLocal } from './main'
+import { fakeUser } from '../utils/fake'
 import {
   LocalGetUserRaw,
   LocalLoginRaw,
@@ -39,12 +39,7 @@ export class StorefrontShopAdapterLocalUser implements MakairaShopProviderUser {
       }
     }
 
-    userStore.user = {
-      id: faker.datatype.uuid(),
-      firstname: faker.name.firstName(),
-      lastname: faker.name.lastName(),
-      email: faker.internet.email(),
-    }
+    userStore.user = fakeUser()
 
     this.setStore(userStore)
 
@@ -91,12 +86,7 @@ export class StorefrontShopAdapterLocalUser implements MakairaShopProviderUser {
       }
     }
 
-    userStore.user = {
-      id: faker.datatype.uuid(),
-      firstname: faker.name.firstName(),
-      lastname: faker.name.lastName(),
-      email: faker.internet.email(),
-    }
+    userStore.user = fakeUser()
 
     this.setStore(userStore)
 
