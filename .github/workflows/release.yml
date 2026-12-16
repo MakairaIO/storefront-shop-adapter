@@ -39,6 +39,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Without a build, dist/ is missing and npm publishes only package.json + Readme
+      - name: Build packages
+        run: npx turbo run build
+
       - name: Semantic release storefront-types
         working-directory: ./packages/storefront-types
         run: npx semantic-release
@@ -68,6 +72,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Build packages
+        run: npx turbo run build
 
       - name: Run semantic-release for all packages except storefront-types
         env:

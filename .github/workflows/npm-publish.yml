@@ -50,6 +50,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Without a build, dist/ is missing and npm publishes only package.json + Readme
+      - name: Build packages
+        run: npx turbo run build
+
       - name: Publish packages
         run: |
           while IFS= read -r line; do

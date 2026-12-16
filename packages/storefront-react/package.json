@@ -16,7 +16,8 @@
     "clean": "rimraf ./dist",
     "lint:eslint": "eslint src --fix",
     "lint:tsc": "tsc --project tsconfig.json --noEmit --skipLibCheck",
-    "build": "tsc --project tsconfig.build.esm.json & tsc --project tsconfig.build.cjs.json",
+    "build": "tsc --project tsconfig.build.esm.json && tsc --project tsconfig.build.cjs.json",
+    "prepublishOnly": "npm run build",
     "test": "jest --passWithNoTests"
   },
   "repository": {
@@ -45,6 +46,6 @@
     "react-dom": ">=16.8"
   },
   "dependencies": {
-    "@makaira/storefront-types": "1.10.4"
+    "@makaira/storefront-types": "^1.10.0"
   }
 }
