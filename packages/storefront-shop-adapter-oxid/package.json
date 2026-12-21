@@ -46,7 +46,7 @@
     "isomorphic-unfetch": "^3.1.0"
   },
   "devDependencies": {
-    "msw": "2.7.3"
+    "msw": "3.0.13"
   },
   "jest": {
     "preset": "ts-jest",
